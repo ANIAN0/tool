@@ -1,11 +1,12 @@
-import Station from "./station";
+import Ling from "./ling";
 
 export const metadata = {
-  title: "猫站电台 · Neko FM",
-  description: "听一首歌，在海边等下一班列车。像素风景、环境音和专注时钟。",
-  icons: { icon: "/station/cat.svg" },
+  title: "月聆聆 · 星夜来电",
+  description:
+    "和虚拟歌手月聆聆在天台相遇。聊聊今天，听首歌，把你的心情写进歌词。",
+  icons: { icon: "/ling/moon.svg" },
 };
 
 export default function Page() {
-  return <Station />;
+  return <Ling />;
 }

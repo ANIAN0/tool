@@ -1,0 +1,679 @@
+.ling {
+  --edge: 1px solid #e5e2ff59;
+  --glass: linear-gradient(145deg, #463e78a6, #151637a3);
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  overflow: hidden;
+  color: #fff;
+  background: #181946;
+  font-family: "Microsoft YaHei", system-ui, sans-serif;
+}
+.ling .sky,
+.ling .portrait,
+.ling .sky:after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ling .sky {
+  z-index: -1;
+}
+.ling .portrait {
+  background: center 25% / cover no-repeat url(/ling/ling.webp);
+  transition: opacity 0.38s;
+}
+.ling .sing {
+  background-image: url(/ling/song.webp);
+}
+.ling .love {
+  background-image: url(/ling/happy.webp);
+}
+.ling .sky:after {
+  content: "";
+  background:
+    linear-gradient(#10133c44, transparent 24%, transparent 56%, #151338ad),
+    linear-gradient(
+      90deg,
+      #100e3c33,
+      transparent 20%,
+      transparent 80%,
+      #100e3c33
+    );
+}
+.ling .sky i {
+  position: absolute;
+  width: 9px;
+  height: 12px;
+  clip-path: polygon(
+    50% 0,
+    63% 40%,
+    100% 50%,
+    63% 60%,
+    50% 100%,
+    37% 60%,
+    0 50%,
+    37% 40%
+  );
+  background: #fff;
+  animation: glint 4s infinite ease-in-out;
+}
+@keyframes glint {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+.ling[data-motion="false"] .sky i {
+  display: none;
+}
+.ling :is(header, nav, button, .name, form, h2, .item) {
+  display: flex;
+  align-items: center;
+}
+.ling button {
+  cursor: pointer;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    filter 0.2s,
+    transform 0.2s,
+    background 0.2s;
+}
+.ling button:disabled {
+  cursor: default;
+}
+.ling button:not(:disabled):hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
+.ling button:not(:disabled):active {
+  transform: scale(0.96);
+}
+.ling button:focus-visible,
+.ling a:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+.ling svg {
+  flex: none;
+  stroke-width: 1.8;
+}
+.ling > header:first-of-type {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 4%;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.ling h1 {
+  position: relative;
+  padding-left: 57px;
+  font:
+    bold 30px/1.1 "STKaiti",
+    "KaiTi",
+    serif;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 9px #292051;
+}
+.ling h1:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 52px;
+  height: 52px;
+  background: url(/ling/moon.svg) center/contain;
+}
+.ling h1 small {
+  display: block;
+  font: bold 10px/1.4 Arial;
+  letter-spacing: 2.2px;
+  margin-top: 5px;
+}
+.ling nav {
+  gap: 12px;
+}
+.ling nav button,
+.ling .bond,
+.ling aside span,
+.ling .back,
+.ling .now,
+.ling .notice {
+  background: var(--glass);
+  backdrop-filter: blur(18px);
+  border: var(--edge);
+  box-shadow:
+    inset 0 1px 6px #fff1,
+    0 4px 12px #10123724;
+  border-radius: 50px;
+}
+.ling nav button {
+  width: 44px;
+  height: 44px;
+}
+.ling nav svg {
+  width: 21px;
+}
+.ling .bond {
+  font: bold 13px Arial;
+  margin-top: 16px;
+  padding: 7px 14px;
+  gap: 7px;
+}
+.ling .bond svg {
+  color: #ffabc9;
+  filter: drop-shadow(0 0 6px #ff79bd);
+}
+.ling .bond span {
+  width: 72px;
+  height: 5px;
+  border-radius: 5px;
+  background: #ffffff38;
+  overflow: hidden;
+}
+.ling .bond i {
+  display: block;
+  background: linear-gradient(90deg, #f999cb, #dfbaff);
+  height: 100%;
+  transition: width 0.3s;
+}
+.ling .touch {
+  position: absolute;
+  left: 38%;
+  width: 24%;
+  top: 5%;
+  height: 49%;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.ling .hearts {
+  position: absolute;
+  left: 58%;
+  top: 26%;
+  pointer-events: none;
+  color: #ff86b8;
+  filter: drop-shadow(0 0 8px #fff);
+}
+.ling .hearts svg {
+  position: absolute;
+  opacity: 0;
+  animation: bubble 2s ease-out;
+  stroke: white;
+}
+.ling .hearts svg:nth-child(even) {
+  margin-left: 37px;
+  width: 16px;
+}
+@keyframes bubble {
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(35px, -115px) rotate(28deg) scale(1.4);
+  }
+}
+.ling aside {
+  position: absolute;
+  right: 3%;
+  top: 46%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 23px;
+}
+.ling aside button {
+  flex-direction: column;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-shadow:
+    0 1px 5px #171442,
+    0 1px 6px #171442;
+  font-weight: 600;
+}
+.ling aside span {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(145deg, #7672ae9c, #212053b5);
+}
+.ling aside svg {
+  width: 28px;
+  height: 28px;
+  fill: #ffe3ba66;
+  color: #ffe8c6;
+  filter: drop-shadow(0 0 6px #fdca7e55);
+}
+.ling aside button:nth-child(2) svg {
+  fill: #ff73af77;
+  color: #ffdaeb;
+}
+.ling aside button:last-child svg {
+  fill: #b3f4ff;
+  color: #b3f4ff;
+}
+.ling .now,
+.ling .back,
+.ling .notice {
+  position: absolute;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.ling .now {
+  left: 3%;
+  top: calc(4% + 124px);
+}
+.ling .back {
+  right: 3%;
+  top: 4%;
+}
+.ling .notice {
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.ling[data-hide="true"] :is(header, aside, .talk, .now, .touch) {
+  display: none;
+}
+.ling .talk {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(4%, env(safe-area-inset-bottom));
+  width: min(820px, 74%);
+  display: grid;
+  gap: 14px;
+}
+.ling .speech,
+.ling form,
+.ling dialog {
+  background: linear-gradient(118deg, #22204ce0, #2c235ac9 64%, #322958bb);
+  border: var(--edge);
+  box-shadow:
+    inset 0 1px 10px #ffffff0d,
+    0 10px 34px #0b0c3038;
+  backdrop-filter: blur(22px);
+}
+.ling .speech {
+  position: relative;
+  padding: 20px 66px 24px 30px;
+  border-radius: 24px;
+}
+.ling .name {
+  gap: 10px;
+  color: #ded1ff;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.ling .name span {
+  font-size: 22px;
+  color: #fff1b3;
+  line-height: 1;
+}
+.ling .name small {
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.ling .line {
+  font-size: clamp(17px, 1.3vw, 22px);
+  line-height: 1.75;
+  white-space: pre-wrap;
+  max-height: min(22dvh, 5lh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.6px;
+  animation: reveal 0.25s ease-out;
+}
+.ling .line small {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  color: #e2dafa;
+}
+.ling .line b {
+  font-weight: 400;
+}
+@keyframes reveal {
+  from {
+    opacity: 0.2;
+    transform: translateY(5px);
+  }
+}
+.ling .replay {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  color: #e7dbff;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+.ling form {
+  padding: 8px 10px 8px 18px;
+  border-radius: 40px;
+  gap: 10px;
+  background: #16193bcc;
+}
+.ling form button {
+  height: 44px;
+  min-width: 40px;
+  color: #ded7fb;
+}
+.ling .write {
+  font-size: 14px;
+  padding: 0 14px 0 4px;
+  border-right: 1px solid #ffffff40;
+  height: 23px;
+  white-space: nowrap;
+}
+.ling .write[aria-pressed="true"] {
+  color: #ffe596;
+}
+.ling form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 6px;
+  outline: none;
+  font-size: 16px;
+}
+.ling form:focus-within {
+  border-color: #d8c8ff;
+}
+.ling form input::placeholder {
+  color: #c6c3e1;
+}
+.ling form .send {
+  background: linear-gradient(140deg, #c293ff, #796bf1);
+  border: 1px solid #e2cdff80;
+  border-radius: 32px;
+  width: 60px;
+  color: white;
+}
+.ling dialog {
+  margin: auto;
+  width: min(394px, 90%);
+  border-radius: 24px;
+  color: white;
+  background: #222144f5;
+}
+.ling dialog::backdrop {
+  background: #0b0c2959;
+}
+.ling article {
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+.ling h2 {
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.ling h2 button {
+  width: 36px;
+  height: 36px;
+}
+.ling dialog small {
+  display: block;
+  color: #c4c5df;
+  margin-top: 15px;
+}
+.ling .item {
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  min-height: 56px;
+  padding: 9px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+.ling .item:hover,
+.ling .gifts button,
+.ling .replay:hover {
+  background: #ffffff14;
+}
+.ling .item :last-child:not(:first-child),
+.ling .item input {
+  margin-left: auto;
+}
+.ling .item input {
+  accent-color: #bc99fb;
+  width: 20px;
+  height: 20px;
+}
+.ling .item i {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: center/cover;
+}
+.ling .gifts,
+.ling .emojis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.ling .gifts button {
+  flex-direction: column;
+  border-radius: 16px;
+  padding: 22px 0;
+  font-size: 14px;
+}
+.ling .gifts svg {
+  width: 34px;
+  height: 34px;
+  fill: #ffd29288;
+  color: #ffe9c9;
+}
+.ling .gifts button:nth-child(2) svg {
+  color: #ceccff;
+  fill: #aa98ff80;
+}
+.ling .gifts button:last-child svg {
+  color: #ffd8eb;
+  fill: #f978b577;
+}
+.ling .emojis {
+  grid-template-columns: repeat(4, 1fr);
+  font-size: 26px;
+}
+.ling .log {
+  max-height: 52dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+.ling .log b {
+  font-size: 13px;
+  color: #cdb7ff;
+}
+.ling .log p {
+  margin: 5px 0 16px;
+  user-select: text;
+}
+@media (max-width: 800px) {
+  .ling > header:first-of-type {
+    top: 22px;
+    left: 4%;
+    right: 4%;
+  }
+  .ling h1 {
+    font-size: 22px;
+    letter-spacing: 2px;
+    padding-left: 40px;
+  }
+  .ling h1:before {
+    width: 36px;
+    height: 36px;
+  }
+  .ling h1 small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .ling nav {
+    gap: 6px;
+  }
+  .ling nav button {
+    width: 36px;
+    height: 36px;
+  }
+  .ling nav svg {
+    width: 18px;
+  }
+  .ling .bond {
+    font-size: 11px;
+    padding: 5px 9px;
+    margin-top: 10px;
+  }
+  .ling .bond span {
+    width: 40px;
+  }
+  .ling .now {
+    font-size: 12px;
+    top: 111px;
+    padding: 6px 10px;
+  }
+  .ling .talk {
+    width: 93%;
+    bottom: max(18px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .ling .speech {
+    padding: 15px 21px 17px;
+    border-radius: 20px;
+  }
+  .ling .name {
+    font-size: 16px;
+    margin-bottom: 7px;
+  }
+  .ling .line {
+    font-size: 16px;
+    line-height: 1.6;
+    max-height: 3lh;
+  }
+  .ling .replay {
+    top: 8px;
+    right: 10px;
+  }
+  .ling form {
+    padding: 6px 7px 6px 12px;
+    gap: 3px;
+  }
+  .ling .write {
+    font-size: 12px;
+    gap: 4px;
+    padding-right: 8px;
+  }
+  .ling form button {
+    min-width: 32px;
+    height: 38px;
+  }
+  .ling form .send {
+    width: 41px;
+  }
+  .ling .touch {
+    left: 20%;
+    width: 60%;
+  }
+  .ling aside {
+    top: auto;
+    bottom: max(31%, 230px);
+    transform: none;
+    right: 4%;
+    gap: 14px;
+  }
+  .ling aside span {
+    width: 44px;
+    height: 44px;
+  }
+  .ling aside svg {
+    width: 23px;
+    height: 23px;
+  }
+  .ling aside button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+@media (max-aspect-ratio: 3/4) {
+  .ling .portrait {
+    background-size: auto 87%;
+    background-position: center top;
+    background-color: #201e42;
+    mask-image: linear-gradient(black 72%, transparent 87%);
+  }
+  .ling .sky:after {
+    background: linear-gradient(
+      #1214367a,
+      transparent 24%,
+      transparent 48%,
+      #16193788
+    );
+  }
+}
+@media (max-height: 670px) {
+  .ling aside {
+    top: 17%;
+    bottom: auto;
+    gap: 12px;
+  }
+  .ling aside span {
+    width: 41px;
+    height: 41px;
+  }
+  .ling .talk {
+    gap: 7px;
+    bottom: 10px;
+  }
+  .ling .speech {
+    padding: 10px 44px 12px 18px;
+  }
+  .ling .name {
+    margin-bottom: 3px;
+    font-size: 15px;
+  }
+  .ling .line {
+    font-size: 15px;
+    line-height: 1.5;
+    max-height: 16dvh;
+  }
+  .ling form {
+    padding-block: 4px;
+  }
+}
+@media (max-height: 520px) {
+  .ling .talk {
+    width: 72%;
+  }
+  .ling aside {
+    top: 24%;
+  }
+  .ling aside button {
+    font-size: 0;
+    gap: 0;
+  }
+  .ling .now {
+    font-size: 0;
+    gap: 0;
+  }
+  .ling .portrait {
+    background-position: center 13%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ling * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
