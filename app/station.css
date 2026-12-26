@@ -1,0 +1,452 @@
+.station {
+  --cream: #fff6dd;
+  --ink: #262037;
+  --glass: rgb(31 26 51 / 51%);
+  --edge: 1px solid #fff3df40;
+  --gutter: clamp(24px, 3.2vw, 72px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100svh;
+  height: 100dvh;
+  background: #372a50;
+  color: var(--cream);
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  user-select: none;
+}
+.station .vista,
+.station::before,
+.station .dust {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.station .vista {
+  background: center / cover;
+  transition: opacity 0.9s;
+}
+.station::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(
+    #20183442,
+    transparent 24%,
+    transparent 72%,
+    #120f27a1
+  );
+}
+.dust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff2ba;
+  box-shadow: 0 0 7px 2px #ffb853aa;
+  animation: float 9s linear infinite;
+}
+.dust i:nth-child(3n) {
+  width: 5px;
+  height: 5px;
+  animation-duration: 13s;
+}
+.station[data-motion="false"] .dust {
+  display: none;
+}
+@keyframes float {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(55px, -140px);
+  }
+}
+.station
+  :is(
+    header,
+    nav,
+    h1,
+    button,
+    footer,
+    .deck,
+    .transport,
+    h2,
+    label,
+    a,
+    .choices
+  ) {
+  display: flex;
+  align-items: center;
+}
+.station header,
+.station footer {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  justify-content: space-between;
+}
+.station header {
+  top: clamp(22px, 4vh, 52px);
+}
+.station h1 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  text-shadow: 0 2px 5px #24132c77;
+}
+.station h1::before {
+  content: "";
+  width: 42px;
+  height: 38px;
+  background: url(/station/cat.svg) center/contain no-repeat;
+  margin-right: 12px;
+  filter: drop-shadow(0 3px #32243a88);
+}
+.station h1 small {
+  font: bold 12px monospace;
+  letter-spacing: 1px;
+  margin-left: 10px;
+  opacity: 0.85;
+}
+.station nav {
+  gap: 12px;
+}
+.station button {
+  cursor: pointer;
+  border-radius: 40px;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  min-width: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.station svg {
+  flex-shrink: 0;
+}
+.station svg.lucide {
+  stroke-width: 1.85;
+}
+.station svg.lucide[width="24"] {
+  width: 21px;
+}
+.station nav button,
+.station .pill,
+.station .deck,
+.station footer > button {
+  background: var(--glass);
+  border: var(--edge);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 5px 24px #140f2414;
+}
+.station .pill,
+.station footer > button {
+  padding: 0 18px;
+}
+.station .time {
+  position: absolute;
+  top: 21%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(270px, min(28vw, 46vh), 510px);
+  text-align: center;
+  text-shadow: 0 2px 6px #45233b99;
+}
+.station .time > svg {
+  width: 100%;
+  fill: var(--cream);
+  filter: drop-shadow(0 5px 0 #61365166);
+}
+.station .time :is(p, button) {
+  margin: clamp(18px, 2.7vh, 32px) auto 0;
+  letter-spacing: 2px;
+}
+.station .time p {
+  font-size: clamp(16px, 1.28vw, 23px);
+  font-weight: 600;
+}
+.station footer {
+  bottom: clamp(22px, 4vh, 56px);
+}
+.station .deck {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 20px 14px 16px;
+  border-radius: 24px;
+  background: #211c33cf;
+  box-shadow: 0 10px 36px #140e2a52;
+}
+.station footer {
+  height: 86px;
+}
+.station .song {
+  min-width: 192px;
+  gap: 14px;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border-radius: 12px;
+  height: 56px;
+}
+.station .cover {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  background-size: cover;
+  background-position: 26%;
+  border-radius: 11px;
+  box-shadow: inset 0 0 0 1px #fff3;
+}
+.station .song small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.25px;
+  font-weight: 400;
+  color: #ddd4df;
+  margin-top: 3px;
+}
+.station .transport {
+  gap: 8px;
+  margin: 0 26px 0 12px;
+}
+.station .transport svg {
+  fill: currentColor;
+}
+.station .play {
+  background: var(--cream);
+  color: var(--ink);
+  width: 54px;
+  height: 54px;
+}
+.station .play .lucide-play {
+  margin-left: 4px;
+}
+.station .deck > button:not(.song) {
+  min-width: 41px;
+}
+.station button:hover,
+.station a:hover {
+  background-color: #ffffff26;
+}
+.station button:active {
+  transform: scale(0.95);
+}
+.station .play:hover,
+.station .start:hover {
+  background: #ffd39e;
+  transform: scale(1.06);
+}
+.station .song:hover {
+  background: transparent;
+  color: #ffcb91;
+}
+.station dialog {
+  margin: auto;
+  color: inherit;
+  background: #241f36ee;
+  border: var(--edge);
+  border-radius: 25px;
+  width: min(380px, 91vw);
+  backdrop-filter: blur(22px);
+  box-shadow: 0 20px 60px #15112666;
+}
+.station dialog::backdrop {
+  background: #150f2744;
+}
+.station article {
+  padding: 20px 24px 26px;
+}
+.station h2 {
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.station :is(.row, label, a) {
+  width: 100%;
+  gap: 14px;
+  min-height: 54px;
+  justify-content: flex-start;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.station .row {
+  height: 70px;
+  padding: 8px;
+}
+.station .row svg,
+.station input[type="checkbox"],
+.station a svg {
+  margin-left: auto;
+}
+.station input {
+  accent-color: #ffbd87;
+  cursor: pointer;
+  min-width: 0;
+}
+.station input[type="range"] {
+  flex: 1;
+}
+.station input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+}
+.station strong {
+  display: block;
+  font: bold 52px monospace;
+  text-align: center;
+}
+.station .choices {
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 16px;
+}
+.station .choices button {
+  flex: 1;
+  background: #ffffff12;
+}
+.station .choices [aria-pressed="true"] {
+  background: #ffffff36;
+}
+.station .choices .start {
+  flex: 4;
+  color: var(--ink);
+  background: var(--cream);
+}
+@media (max-width: 920px) {
+  .station footer {
+    height: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+    gap: 14px;
+    width: min(520px, 92%);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .station .deck {
+    position: static;
+    transform: none;
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .station h1 small {
+    display: none;
+  }
+  .station .transport {
+    margin: 0;
+    gap: 0;
+  }
+  .station .vista {
+    background-position: 30% center;
+  }
+}
+@media (max-width: 560px) {
+  .station {
+    --gutter: 4%;
+  }
+  .station h1 {
+    font-size: 17px;
+    letter-spacing: 1px;
+  }
+  .station h1::before {
+    width: 30px;
+    margin-right: 7px;
+  }
+  .station nav {
+    gap: 6px;
+  }
+  .station button {
+    font-size: 13px;
+    min-width: 37px;
+    height: 38px;
+    gap: 5px;
+  }
+  .station .pill,
+  .station footer > button {
+    padding: 0 12px;
+  }
+  .station .time {
+    width: 64vw;
+    top: 23%;
+  }
+  .station .deck {
+    padding: 12px 8px 12px 12px;
+    border-radius: 20px;
+  }
+  .station .song {
+    min-width: 0;
+    flex: 1;
+    font-size: 14px;
+    gap: 9px;
+    height: 44px;
+  }
+  .station .cover {
+    width: 42px;
+    height: 42px;
+  }
+  .station .song small {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .station .play {
+    width: 42px;
+    height: 42px;
+  }
+  .station .deck > button:not(.song) {
+    min-width: 34px;
+  }
+  .station .deck > button[aria-label="播放列表"] {
+    display: none;
+  }
+  .station .vista {
+    background-position: 10% center;
+  }
+  .station .vista:first-child {
+    background-position: calc(30% + 25vw) center;
+  }
+}
+@media (max-height: 580px) {
+  .station .time {
+    top: 24%;
+    width: 180px;
+  }
+  .station .time p {
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .station footer {
+    bottom: 8px;
+    gap: 4px;
+  }
+  .station .deck {
+    padding: 6px 12px;
+  }
+  .station header {
+    top: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .station .dust {
+    display: none;
+  }
+  .station .vista {
+    transition: none;
+  }
+}
+.station[data-immersive="true"] :is(h1, nav button:not(:last-child), footer) {
+  visibility: hidden;
+}
+.station .vista:nth-child(3) {
+  filter: brightness(0.83);
+}
